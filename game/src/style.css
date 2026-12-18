@@ -711,6 +711,9 @@ button.card:disabled {
 
 /* ==================== TITLE SCREEN ==================== */
 .screen-title {
+  background:
+    radial-gradient(ellipse 760px 300px at 50% 16%, rgba(251, 191, 36, 0.55), rgba(251, 191, 36, 0) 70%),
+    linear-gradient(180deg, #7dd3fc 0%, #bae6fd 34%, #fde68a 72%, #fdba74 100%);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -1366,3 +1369,34 @@ button.card:disabled {
   font-weight: 900;
   color: #991b1b;
 }
+
+/* Scene layer: mail airship + island, behind text/cards, no layout change */
+.scene-layer { position:absolute; pointer-events:none; }
+.scene-title { left:0; top:6px; width:1280px; height:220px; z-index:0; }
+.screen-title > *:not(.scene-layer) { position:relative; z-index:1; }
+.arena-zone { position:relative; overflow:hidden; }
+.scene-arena { left:0; top:-14px; width:1280px; height:220px; opacity:0.38; z-index:0; }
+.arena-zone > .clash-stage { position:relative; z-index:1; }
+
+/* Title v3: fanned hand hero + captain badges (Claude feedback) */
+.screen-title { padding: 16px 36px 18px; justify-content: flex-start; gap: 10px; }
+.title-main { font-size: 96px; }
+.title-fan { position: relative; z-index: 2; height: 200px; display: flex; justify-content: center; align-items: flex-start; margin-top: 6px; }
+.card-fan { width: 148px; height: 184px; flex: none; margin: 0 -14px; box-shadow: 0 10px 0 rgba(15,23,42,.22); }
+.card-fan .card-value { font-size: 72px; }
+.card-fan .card-cost { width: 46px; height: 46px; font-size: 30px; }
+.card-fan .card-suit-svg { width: 58px; height: 58px; }
+.card-fan .card-suit-name { font-size: 15px; }
+.fan-0 { transform: rotate(-13deg) translateY(14px); z-index: 1; }
+.fan-1 { transform: rotate(-4.5deg) translateY(4px); z-index: 2; }
+.fan-2 { transform: rotate(4.5deg) translateY(4px); z-index: 3; }
+.fan-3 { transform: rotate(13deg) translateY(14px); z-index: 4; }
+.title-stakes-bar { padding: 8px 18px; }
+.title-crates .crate-svg { width: 36px; height: 36px; }
+.captain-badges { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: nowrap; }
+.captain-badges-label { font-family: var(--font-display); font-size: 17px; font-weight: 900; letter-spacing: .06em; color: #9a3412; }
+.captain-badge { display: inline-flex; align-items: center; gap: 8px; background: #fffdf7; border: 3px solid var(--ink); border-radius: 999px; padding: 6px 14px; font-family: var(--font-display); font-size: 17px; box-shadow: 0 4px 0 rgba(15,23,42,.16); }
+.captain-badge em { font-style: normal; font-size: 13px; font-weight: 900; color: #991b1b; background: #fee2e2; border-radius: 6px; padding: 2px 6px; }
+.title-actions { justify-content: center; position: relative; }
+.title-actions .btn-util { position: absolute; right: 0; }
+.btn-play { padding: 12px 92px; font-size: 46px; }

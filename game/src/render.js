@@ -138,14 +138,70 @@ function renderMiniWheel() {
   </div>`;
 }
 
+
+/** Decorative mail-airship + island scene layer (title + arena backdrop). */
+function sceneSvg(cls) {
+  return `<svg class="${cls}" viewBox="0 0 1280 220" aria-hidden="true" focusable="false">
+    <circle cx="640" cy="118" r="96" fill="#fbbf24" opacity="0.55"/>
+    <circle cx="640" cy="118" r="68" fill="#f59e0b" opacity="0.65"/>
+    <g fill="#ffffff" opacity="0.9">
+      <ellipse cx="430" cy="42" rx="86" ry="20"/><ellipse cx="492" cy="30" rx="58" ry="17"/>
+      <ellipse cx="860" cy="36" rx="96" ry="21"/><ellipse cx="928" cy="24" rx="60" ry="16"/>
+      <ellipse cx="250" cy="196" rx="120" ry="18" opacity="0.65"/>
+      <ellipse cx="700" cy="204" rx="150" ry="17" opacity="0.55"/>
+    </g>
+    <g stroke="#0f172a" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.75">
+      <path d="M520 66 q10 -10 20 0 q10 -10 20 0"/>
+      <path d="M742 54 q9 -9 18 0 q9 -9 18 0"/>
+      <path d="M612 30 q8 -8 16 0 q8 -8 16 0"/>
+    </g>
+    <path d="M96 168 Q 430 18 780 104 T 1188 62" fill="none" stroke="#c81e1e" stroke-width="6" stroke-dasharray="3 16" stroke-linecap="round" opacity="0.85"/>
+    <g transform="translate(-88,-58) scale(1.18)">
+      <ellipse cx="185" cy="92" rx="128" ry="46" fill="#f59e0b" stroke="#0f172a" stroke-width="6"/>
+      <path d="M72 78 Q185 40 300 80 L292 104 Q185 68 80 104 Z" fill="#c81e1e"/>
+      <path d="M84 112 Q185 140 288 112 L280 128 Q185 152 92 128 Z" fill="#0284c7"/>
+      <path d="M300 92 L356 52 L346 92 L356 132 Z" fill="#0284c7" stroke="#0f172a" stroke-width="5" stroke-linejoin="round"/>
+      <rect x="100" y="80" width="38" height="25" rx="3" fill="#fffdf7" stroke="#0f172a" stroke-width="5"/>
+      <path d="M102 82 L119 96 L136 82" fill="none" stroke="#c81e1e" stroke-width="4"/>
+      <rect x="140" y="132" width="96" height="34" rx="10" fill="#fffdf7" stroke="#0f172a" stroke-width="6"/>
+      <rect x="158" y="141" width="18" height="16" fill="#0284c7"/><rect x="184" y="141" width="18" height="16" fill="#0284c7"/><rect x="210" y="141" width="18" height="16" fill="#0284c7"/>
+      <path d="M150 132 L120 104 M226 132 L258 104" stroke="#0f172a" stroke-width="5"/>
+      <rect x="92" y="152" width="36" height="36" rx="4" fill="#b45309" stroke="#0f172a" stroke-width="5"/>
+      <path d="M92 152 L128 188 M128 152 L92 188" stroke="#0f172a" stroke-width="4"/>
+    </g>
+    <g>
+      <path d="M1136 38 L1280 2 L1280 92 Z" fill="#fde68a" opacity="0.75"/>
+      <path d="M990 202 L1046 118 L1128 98 L1214 132 L1262 202 Z" fill="#0f766e" stroke="#0f172a" stroke-width="7" stroke-linejoin="round"/>
+      <path d="M1046 118 L1128 98 L1170 150 L1090 168 Z" fill="#14b8a6" opacity="0.8"/>
+      <path d="M962 208 Q1050 184 1136 208 T1280 208 L1280 220 L962 220 Z" fill="#0369a1"/>
+      <path d="M990 202 q26 -14 52 0 q26 14 52 0 q26 -14 52 0 q26 14 52 0" fill="none" stroke="#e0f2fe" stroke-width="5" stroke-linecap="round"/>
+      <rect x="1108" y="46" width="40" height="82" fill="#fffdf7" stroke="#0f172a" stroke-width="6"/>
+      <path d="M1108 72 L1148 72 L1148 94 L1108 94 Z" fill="#c81e1e"/>
+      <path d="M1098 46 L1128 16 L1158 46 Z" fill="#0f172a"/>
+      <circle cx="1128" cy="38" r="9" fill="#fde68a" stroke="#0f172a" stroke-width="3"/>
+    </g>
+  </svg>`;
+}
+
 /** Render the Title screen (?shot=title and initial boot). */
 function renderTitleScreen(state) {
+  const fanCards = [
+    { suit: 'WING', value: 8, cost: 3 },
+    { suit: 'CRATE', value: 6, cost: 2 },
+    { suit: 'GEAR', value: 9, cost: 3 },
+    { suit: 'FLARE', value: 7, cost: 3 },
+  ];
   return `<section class="screen screen-title">
+    ${sceneSvg('scene-layer scene-title')}
     <header class="title-header">
       <div class="title-kicker">THE LAST MAIL AIRSHIP</div>
       <h1 class="title-main">LAST FLIGHT</h1>
       <div class="title-spec">36 CARDS · 4 SUITS · 5 CAPTAINS · 5 ROUTES</div>
     </header>
+
+    <div class="title-fan" aria-label="Fanned hand: Wing 8, Crate 6, Gear 9, Flare 7">
+      ${fanCards.map((card, i) => renderCard(card, { size: 'fan', extraClass: `fan-card fan-${i}` })).join('')}
+    </div>
 
     <div class="title-stakes-bar">
       <div class="title-crates">
@@ -159,32 +215,16 @@ function renderTitleScreen(state) {
       </div>
     </div>
 
-    <div class="captain-grid">
+    <div class="captain-badges" aria-label="Choose your route: five captains">
+      <span class="captain-badges-label">CHOOSE ROUTE →</span>
       ${RIVALS.map(
-        (rival) => `<article class="captain-chip">
-          <div class="captain-chip-top">
-            <span class="captain-route">R${rival.index + 1} · ${rival.route.toUpperCase()}</span>
-            <span class="captain-hull">${rival.hull} HULL</span>
-          </div>
-          <div class="captain-name">${rival.name.toUpperCase()}</div>
-          <div class="captain-tell">${rival.tell}</div>
-        </article>`,
+        (rival) => `<span class="captain-badge"><strong>R${rival.index + 1} ${rival.shortName}</strong><em>${rival.hull} HULL</em></span>`,
       ).join('')}
     </div>
 
     <footer class="title-actions">
       <button type="button" class="btn-play" data-action="start-game">PLAY</button>
-      <div class="title-secondary">
-        <div class="title-suits-strip">
-          ${SUIT_ORDER.map(
-            (id) => `<span class="title-suit-badge suit-${id.toLowerCase()}">
-              ${suitSvg(id, 'title-suit-svg')}
-              <strong>${id}</strong>
-            </span>`,
-          ).join('')}
-        </div>
-        <button type="button" class="btn-util" data-action="toggle-help">RULES [H]</button>
-      </div>
+      <button type="button" class="btn-util" data-action="toggle-help">RULES [H]</button>
     </footer>
   </section>`;
 }
@@ -315,6 +355,7 @@ function renderPlayScreen(state) {
     </section>
 
     <section class="arena-zone">
+      ${sceneSvg('scene-layer scene-arena')}
       ${centerArenaHtml}
     </section>
 
